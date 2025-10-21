@@ -19,9 +19,10 @@ export default function ItineraryBuilder() {
     setChainOfThought([]);
     setLoading(true);
 
-    const eventSource = new EventSource(
-      `http://localhost:5000/api/generate?destination=${destination}&days=${days}&interests=${interests}`
-    );
+const eventSource = new EventSource(
+  `http://localhost:5000/api/suggested-trips?destination=${destination}&days=${days}&interests=${interests}`
+);
+
 
     eventSource.onmessage = (event) => {
       if (event.data === "[DONE]") {
